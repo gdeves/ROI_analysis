@@ -1,0 +1,31 @@
+=== RUN START ===
+Start global: 2026-05-18T18:01:24
+
+--- ROI: ROI_018_sub01.txt ---
+Start: 2026-05-18T18:01:24
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-18T18:04:02
+Duration: 0:02:37.604194
+Status: SKIPPED
+
+--- ROI: ROI_018_sub02.txt ---
+Start: 2026-05-18T18:04:02
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-18T18:04:26
+Duration: 0:00:23.835997
+Status: OK
+
+--- ROI: ROI_018_sub03.txt ---
+Start: 2026-05-18T18:04:26
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-18T18:05:44
+Duration: 0:01:18.250658
+Status: SKIPPED
+
+--- ROI: ROI_018_sub04.txt ---
+Start: 2026-05-18T18:05:44
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-18T18:08:03
+Duration: 0:02:18.691106
+Status: OK
+

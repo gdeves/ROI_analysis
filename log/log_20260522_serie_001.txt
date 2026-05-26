@@ -1,0 +1,10 @@
+=== RUN START ===
+Start global: 2026-05-22T08:45:00
+
+--- ROI: stim_ctrl_001_sub01.txt ---
+Start: 2026-05-22T08:45:00
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-22T09:13:13
+Duration: 0:28:13.270039
+Status: OK
+

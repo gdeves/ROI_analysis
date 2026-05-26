@@ -1,0 +1,230 @@
+"""
+CHECKLIST D'INSTALLATION — ROI Scan Modulaire
+
+Suivez ces étapes pour mettre en place votre projet.
+"""
+
+# ============================================================================
+#  ÉTAPE 1 : CRÉER LA STRUCTURE
+# ============================================================================
+
+[ ] Créer le dossier principal du projet
+    mkdir roi_scan
+    cd roi_scan
+
+[ ] Créer les sous-dossiers
+    mkdir managers
+    mkdir threads
+    mkdir rois
+    mkdir logs
+
+# ============================================================================
+#  ÉTAPE 2 : COPIER LES FICHIERS
+# ============================================================================
+
+[ ] Copier dans la RACINE (roi_scan/) :
+    ✓ main.py
+    ✓ config.py
+
+[ ] Copier dans MANAGERS/ :
+    ✓ instrument_manager.py
+    ✓ roi_manager.py
+    ✓ ui_manager.py
+    ✓ video_manager.py
+    ✓ __init__.py (contenu du fichier __init___managers.py)
+
+[ ] Copier dans THREADS/ :
+    ✓ scan_thread.py
+    ✓ __init__.py (contenu du fichier __init___threads.py)
+
+# ============================================================================
+#  ÉTAPE 3 : INSTALLER LES DÉPENDANCES
+# ============================================================================
+
+[ ] Créer un environnement virtuel (optionnel mais recommandé)
+    python -m venv venv
+    
+    # Sur Windows
+    venv\Scripts\activate
+    
+    # Sur Linux/Mac
+    source venv/bin/activate
+
+[ ] Installer les dépendances
+    pip install pyqtgraph numpy opencv-python shapely
+
+[ ] Vérifier l'installation
+    python -c "import pyqtgraph; import numpy; import cv2; import shapely; print('✓ OK')"
+
+# ============================================================================
+#  ÉTAPE 4 : ADAPTER LA CONFIGURATION
+# ============================================================================
+
+[ ] Éditer config.py et adapter :
+
+    [ ] CRIO_HOST = "aif-ifaisceau"
+        ↳ Remplacer par votre serveur CRIO
+
+    [ ] CRIO_PORT1, CRIO_PORT2 = 6300, 6400
+        ↳ Vérifier les ports
+
+    [ ] VIDEO_URL = "http://aif-video4/..."
+        ↳ Remplacer par votre serveur vidéo
+
+    [ ] ROIS_DIRECTORY = os.path.join(PROJECT_ROOT, "rois")
+        ↳ Adapter le chemin si nécessaire
+
+    [ ] DEFAULT_STEP_UM = 1.0
+        ↳ Pas du maillage par défaut (µm)
+
+    [ ] DEFAULT_DWELL_US = 1000
+        ↳ Dwell time par défaut (µs)
+
+[ ] Vérifier les chemins des imports
+    # Dans instrument_manager.py :
+    sys.path.append("D:\\scripts_python\\classes_instruments")
+    ↳ À adapter selon votre système
+
+# ============================================================================
+#  ÉTAPE 5 : TESTER L'INSTALLATION
+# ============================================================================
+
+[ ] Test 1 : Importer les managers (sans lancer l'app)
+    python
+    >>> from managers.instrument_manager import InstrumentManager
+    >>> from managers.roi_manager import ROIManager
+    >>> from managers.ui_manager import UIManager
+    >>> from managers.video_manager import VideoManager
+    >>> from threads.scan_thread import ScanThread
+    >>> print("✓ Tous les imports OK")
+    >>> exit()
+
+[ ] Test 2 : Créer une instance de ROIManager
+    python
+    >>> from managers.roi_manager import ROIManager
+    >>> mgr = ROIManager()
+    >>> print(mgr.roi_data_list)
+    []
+    >>> print("✓ ROIManager OK")
+    >>> exit()
+
+[ ] Test 3 : Lancer l'application complète
+    python main.py
+    
+    ✓ Doit afficher :
+      - Fenêtre Qt
+      - Messages de démarrage
+      - Tentative de connexion aux instruments (peut échouer si pas connectés)
+
+# ============================================================================
+#  ÉTAPE 6 : VÉRIFIER LES CONNEXIONS AUX APPAREILS
+# ============================================================================
+
+[ ] CRIO Scanner
+    - Vérifier que le serveur CRIO est accessible
+    - Tester avec : ping aif-ifaisceau
+    - Vérifier les ports 6300, 6400
+
+[ ] Serveur vidéo
+    - Vérifier l'URL : ouvrir dans un navigateur
+    - http://aif-video4/axis-cgi/jpg/image.cgi?camera=4
+    - Doit afficher une image
+
+[ ] Stage XYZ
+    - S'assurer que XYZStage est disponible
+    - Vérifier l'import dans instrument_manager.py
+
+[ ] Acquisition
+    - Vérifier que Acquisition est disponible
+    - Vérifier l'import dans instrument_manager.py
+
+# ============================================================================
+#  ÉTAPE 7 : CHARGER UN FICHIER ROI
+# ============================================================================
+
+[ ] Préparer un fichier ROI de test
+    Format du fichier (example.txt) :
+    
+    ROI_X	ROI_y	Width (um)	Height (um)	Angle (deg)	Pixel size (um)	xPe	yPe	zPe
+    0	0	100	100	0	1.0	0	0	0
+    0	0	0	0	0	0
+    1	1	0	0	0	1
+    2	2	0	0	0	2
+    ...
+
+[ ] Placer le fichier dans le dossier ROIS/
+
+[ ] Importer dans l'app
+    Bouton "📂 Importer ROI" → sélectionner example.txt
+    ✓ Doit afficher le fichier dans la liste
+
+# ============================================================================
+#  ÉTAPE 8 : STRUCTURE FINALE
+# ============================================================================
+
+Votre structure doit être :
+
+roi_scan/
+├── main.py                              ← Point d'entrée
+├── config.py                            ← Configuration
+├── managers/
+│   ├── __init__.py
+│   ├── instrument_manager.py
+│   ├── roi_manager.py
+│   ├── ui_manager.py
+│   └── video_manager.py
+├── threads/
+│   ├── __init__.py
+│   └── scan_thread.py
+├── rois/
+│   └── example.txt
+├── logs/
+│   └── roi_scan.log
+└── venv/  (optionnel)
+
+# ============================================================================
+#  TROUBLESHOOTING
+# ============================================================================
+
+PROBLÈME : "ModuleNotFoundError: No module named 'pyqtgraph'"
+SOLUTION : pip install pyqtgraph
+
+PROBLÈME : "ModuleNotFoundError: No module named 'CRionScanner'"
+SOLUTION : Adapter le chemin dans config.py
+    sys.path.append("D:\\scripts_python\\classes_instruments")
+
+PROBLÈME : "Serveur vidéo indisponible au démarrage"
+SOLUTION : C'est normal — l'app continue sans vidéo
+    Vérifier l'URL dans config.py et relancer
+
+PROBLÈME : "Stage ne répond pas"
+SOLUTION : Vérifier la connexion USB/réseau
+    Tester : python -c "from XYZ import XYZStage"
+
+PROBLÈME : Fenêtre Qt ne s'affiche pas
+SOLUTION : Vérifier le backend Qt
+    pip install PyQt5  (ou PyQt6)
+
+# ============================================================================
+#  PROCHAINES ÉTAPES
+# ============================================================================
+
+[ ] Lire GUIDE_ARCHITECTURE.md pour comprendre l'architecture
+[ ] Tester les fonctionnalités une par une
+[ ] Calibrer la vidéo (énergie, objectif)
+[ ] Importer/exporter des ROI
+[ ] Tester Run All avec un ROI simple
+[ ] Écrire vos propres tests unitaires
+
+# ============================================================================
+#  SUPPORT
+# ============================================================================
+
+Chaque classe Python a des docstrings détaillées :
+    python
+    >>> from managers.roi_manager import ROIManager
+    >>> help(ROIManager.get_points_in_roi)
+
+Consulter le code source pour les détails techniques.
+
+Bonne chance ! 🚀

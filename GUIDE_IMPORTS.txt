@@ -1,0 +1,333 @@
+"""
+GUIDE DES IMPORTS — Comment utiliser vos modules
+
+Ce guide montre comment importer et utiliser les différentes classes.
+"""
+
+# ============================================================================
+#  IMPORTS DANS main.py (À LA RACINE)
+# ============================================================================
+
+# ✅ CORRECT — Imports depuis les sous-packages
+import config
+from managers.instrument_manager import InstrumentManager
+from managers.roi_manager import ROIManager
+from managers.ui_manager import UIManager
+from managers.video_manager import VideoManager
+from threads.scan_thread import ScanThread
+
+# Ou plus court (si __init__.py est bien configuré)
+from managers import InstrumentManager, ROIManager, UIManager, VideoManager
+from threads import ScanThread
+
+
+# ============================================================================
+#  IMPORTS DANS managers/ (À L'INTÉRIEUR DES MANAGERS)
+# ============================================================================
+
+# Dans managers/instrument_manager.py
+# ────────────────────────────────────
+import config  # ✅ Correct : au même niveau que managers/
+
+# Dans managers/roi_manager.py
+# ────────────────────────────────
+import config  # ✅ Correct
+
+# Dans managers/ui_manager.py
+# ──────────────────────────────
+import config  # ✅ Correct
+
+# Dans managers/video_manager.py
+# ───────────────────────────────
+import config  # ✅ Correct
+
+
+# ============================================================================
+#  IMPORTS DANS threads/ (À L'INTÉRIEUR DES THREADS)
+# ============================================================================
+
+# Dans threads/scan_thread.py
+# ──────────────────────────────
+import config  # ✅ Correct
+
+# Si vous avez besoin des instruments
+from managers.instrument_manager import InstrumentManager  # ✅ Correct
+
+
+# ============================================================================
+#  STRUCTURE DES CHEMINS
+# ============================================================================
+
+Quand vous avez cette structure :
+
+roi_scan/
+├── main.py
+├── config.py
+├── managers/
+│   ├── __init__.py
+│   ├── instrument_manager.py
+│   ├── roi_manager.py
+│   └── ...
+└── threads/
+    ├── __init__.py
+    └── scan_thread.py
+
+DEPUIS main.py :
+  ✅ import config
+  ✅ from managers.instrument_manager import InstrumentManager
+  ✅ from threads.scan_thread import ScanThread
+
+DEPUIS managers/instrument_manager.py :
+  ✅ import config (au même niveau)
+  ✅ from managers.roi_manager import ROIManager (même dossier)
+  ✗ from roi_manager import ROIManager (MAUVAIS)
+
+DEPUIS threads/scan_thread.py :
+  ✅ import config (remonte une fois, puis descend)
+  ✅ from managers.instrument_manager import InstrumentManager
+
+
+# ============================================================================
+#  CHEMINS ABSOLUS VS RELATIFS
+# ============================================================================
+
+RELATIVE (depuis roi_scan/) :
+────────────────────────────────
+python -c "from managers import InstrumentManager"
+python main.py
+
+
+ABSOLUTE (depuis n'importe où) :
+──────────────────────────────────
+cd /home/user/roi_scan
+python main.py
+
+# Ou ajouter au sys.path dans main.py
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+# ============================================================================
+#  CAS D'USAGE SIMPLES
+# ============================================================================
+
+1️⃣  UTILISER ROIMANAGER SEUL (pas de Qt)
+    ────────────────────────────────────
+
+    # Dans un script python_test.py (à côté du dossier roi_scan/)
+    import sys
+    sys.path.insert(0, 'roi_scan')  # Ajoute roi_scan au path
+    
+    from managers.roi_manager import ROIManager
+    
+    mgr = ROIManager()
+    mgr.set_step(1.0)
+    roi_data = mgr.load_roi_file('roi_scan/rois/test.txt')
+    points = roi_data['points']
+    print(f"Chargé : {len(points)} points")
+
+
+2️⃣  UTILISER INSTRUMENTMANAGER SEUL
+    ──────────────────────────────────
+
+    import sys
+    sys.path.insert(0, 'roi_scan')
+    
+    from managers.instrument_manager import InstrumentManager
+    import config
+    
+    # Créer une instance
+    inst = InstrumentManager()
+    inst.connect_all()  # Lance la connexion en thread
+    
+    # Attendre que ça se connecte...
+    time.sleep(2)
+    
+    # Utiliser
+    inst.set_energy(3.0)
+    print(inst.get_status_string())
+
+
+3️⃣  LANCER L'APP COMPLÈTE
+    ──────────────────────
+
+    cd roi_scan
+    python main.py
+
+    # Ou depuis ailleurs
+    python -c "import sys; sys.path.insert(0, 'roi_scan'); from main import MainApp; app = MainApp(); app.run()"
+
+
+# ============================================================================
+#  FICHIERS __init__.py EXPLIQUÉ
+# ============================================================================
+
+managers/__init__.py :
+──────────────────────
+
+from .instrument_manager import InstrumentManager
+from .roi_manager import ROIManager
+from .ui_manager import UIManager
+from .video_manager import VideoManager
+
+__all__ = [
+    'InstrumentManager',
+    'ROIManager',
+    'UIManager',
+    'VideoManager',
+]
+
+➜ Cela permet d'importer directement depuis managers/ :
+  from managers import InstrumentManager  # Au lieu de :
+  from managers.instrument_manager import InstrumentManager
+
+
+threads/__init__.py :
+──────────────────────
+
+from .scan_thread import ScanThread
+
+__all__ = ['ScanThread']
+
+➜ Cela permet :
+  from threads import ScanThread  # Au lieu de :
+  from threads.scan_thread import ScanThread
+
+
+# ============================================================================
+#  ERREURS COURANTES D'IMPORT
+# ============================================================================
+
+❌ ERREUR 1 : Import depuis un mauvais niveau
+   ─────────────────────────────────────────
+
+   Depuis managers/roi_manager.py :
+   ❌ from instrument_manager import InstrumentManager
+   ✅ from managers.instrument_manager import InstrumentManager
+   ✅ from .instrument_manager import InstrumentManager  (import relatif)
+
+
+❌ ERREUR 2 : Oublier les __init__.py
+   ──────────────────────────────────
+
+   managers/ SANS __init__.py :
+   ❌ from managers import InstrumentManager  (ne fonctionne pas)
+   
+   managers/ AVEC __init__.py :
+   ✅ from managers import InstrumentManager  (fonctionne)
+
+
+❌ ERREUR 3 : Mauvais chemin relatif
+   ──────────────────────────────────
+
+   Depuis roi_scan/ :
+   ❌ python managers/instrument_manager.py  (lancera des erreurs d'import)
+   ✅ python main.py  (lancera main.py qui fait les bons imports)
+
+
+❌ ERREUR 4 : config.py non trouvé
+   ───────────────────────────────
+
+   Depuis managers/instrument_manager.py :
+   ❌ import config  (si config n'est pas dans managers/)
+   ✅ import config  (si main.py ajoute le path correctement)
+
+   SOLUTION : main.py ajoute le dossier courant au sys.path
+
+
+# ============================================================================
+#  SYSTÈME D'IMPORT RECOMMANDÉ
+# ============================================================================
+
+DANS main.py (racine) :
+─────────────────────
+
+import sys
+import os
+
+# Ajouter le dossier courant au path Python
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Maintenant tous les imports fonctionnent
+import config
+from managers import InstrumentManager, ROIManager, UIManager, VideoManager
+from threads import ScanThread
+
+
+DANS managers/ ET threads/ :
+───────────────────────────
+
+# Imports relatifs (recommandés)
+import config
+
+# Ou imports depuis managers/threads
+from managers.roi_manager import ROIManager  # ✅ Fonctionne toujours
+
+
+# ============================================================================
+#  TESTS D'IMPORT
+# ============================================================================
+
+Vérifier que tout fonctionne :
+
+bash
+$ cd roi_scan
+
+$ python -c "import config; print('✓ config OK')"
+$ python -c "from managers import InstrumentManager; print('✓ InstrumentManager OK')"
+$ python -c "from managers import ROIManager; print('✓ ROIManager OK')"
+$ python -c "from managers import UIManager; print('✓ UIManager OK')"
+$ python -c "from managers import VideoManager; print('✓ VideoManager OK')"
+$ python -c "from threads import ScanThread; print('✓ ScanThread OK')"
+$ python -c "from main import MainApp; print('✓ MainApp OK')"
+
+Tous les tests devraient afficher ✓ OK
+
+
+# ============================================================================
+#  IMPORTS DEPUIS UN SCRIPT EXTERNE
+# ============================================================================
+
+Si vous voulez utiliser roi_scan depuis un autre script :
+
+script_externe.py (en dehors du dossier roi_scan/) :
+─────────────────────────────────────────────────────
+
+import sys
+sys.path.insert(0, '/chemin/vers/roi_scan')  # Ajouter roi_scan au path
+
+# Maintenant vous pouvez importer
+from managers.roi_manager import ROIManager
+
+mgr = ROIManager()
+mgr.import_roi_files(['roi_scan/rois/test.txt'])
+print(f"Importé : {mgr.get_roi_count()} ROI(s)")
+
+
+# ============================================================================
+#  RÉSUMÉ
+# ============================================================================
+
+✅ RÈGLES SIMPLES :
+
+1. main.py et config.py → RACINE du projet
+2. managers/ et threads/ → SOUS-DOSSIERS avec __init__.py
+3. main.py ajoute le chemin au sys.path
+4. Tous les imports se font depuis la RACINE
+
+# Depuis main.py :
+import config
+from managers import InstrumentManager
+from threads import ScanThread
+
+# Depuis managers/instrument_manager.py :
+import config
+from managers.roi_manager import ROIManager
+
+# Depuis threads/scan_thread.py :
+import config
+from managers.instrument_manager import InstrumentManager
+
+
+C'est tout ! 🎯

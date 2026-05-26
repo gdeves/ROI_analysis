@@ -1,0 +1,321 @@
+"""
+RÉSUMÉ COMPLET — Fichiers à créer pour le projet ROI Scan modulaire
+
+Ce document résume TOUS les fichiers et où les placer.
+"""
+
+# ============================================================================
+#  STRUCTURE FINALE
+# ============================================================================
+
+roi_scan/                                  # Racine du projet
+│
+├── main.py                                 # ← À créer
+├── config.py                               # ← À créer
+├── requirements.txt                        # ← À créer (voir plus bas)
+│
+├── managers/                               # Dossier à créer
+│   ├── __init__.py                        # ← À créer
+│   ├── instrument_manager.py              # ← À créer
+│   ├── roi_manager.py                     # ← À créer
+│   ├── ui_manager.py                      # ← À créer
+│   └── video_manager.py                   # ← À créer
+│
+├── threads/                                # Dossier à créer
+│   ├── __init__.py                        # ← À créer
+│   └── scan_thread.py                     # ← À créer
+│
+├── rois/                                   # Dossier à créer
+│   └── (fichiers ROI .txt)
+│
+└── logs/                                   # Dossier à créer
+    └── (fichiers log)
+
+
+# ============================================================================
+#  FICHIERS À CRÉER — RACINE
+# ============================================================================
+
+1. main.py
+   └─ Point d'entrée principal
+      Contient la classe MainApp qui orchestre tout
+      Lancez avec : python main.py
+
+2. config.py
+   └─ Configuration centralisée
+      Tous les paramètres, URLs, ports, constantes
+      UN SEUL ENDROIT à modifier pour changer les réglages
+
+3. requirements.txt
+   └─ Dépendances Python
+      Contenu :
+      ──────────────────────
+      pyqtgraph>=0.13.0
+      numpy>=1.20.0
+      opencv-python>=4.5.0
+      shapely>=1.7.0
+      ──────────────────────
+      Installation : pip install -r requirements.txt
+
+
+# ============================================================================
+#  FICHIERS À CRÉER — MANAGERS/
+# ============================================================================
+
+4. managers/__init__.py
+   └─ Importe les classes pour faciliter l'import
+      Contenu :
+      ──────────────────────
+      from .instrument_manager import InstrumentManager
+      from .roi_manager import ROIManager
+      from .ui_manager import UIManager
+      from .video_manager import VideoManager
+      __all__ = [...]
+      ──────────────────────
+
+5. managers/instrument_manager.py
+   └─ Classe InstrumentManager
+      Responsabilité : contrôle des appareils (CRIO, stage, capteur)
+      Méthodes principales :
+        - connect_all()
+        - send_scan_data()
+        - start_scan() / stop_scan()
+        - set_energy()
+        - move_stage()
+        - get_stage_position()
+
+6. managers/roi_manager.py
+   └─ Classe ROIManager
+      Responsabilité : calculs ROI (maillage, point-in-polygon, import/export)
+      Méthodes principales :
+        - get_points_in_roi()
+        - make_aller_retour()
+        - split_into_subrois()
+        - save_roi()
+        - load_roi_file()
+        - import_roi_files()
+      SANS dépendance Qt → testable indépendamment
+
+7. managers/ui_manager.py
+   └─ Classe UIManager
+      Responsabilité : toute l'interface graphique
+      Crée et organise :
+        - Fenêtre principale
+        - Plot (image + ROI)
+        - Toolbar (boutons + spinbox)
+        - Dock list ROI (panneau droit)
+        - Statusbar
+
+8. managers/video_manager.py
+   └─ Classe VideoManager (hérite de QtCore.QThread)
+      Responsabilité : capture vidéo asynchrone
+      Thread non-bloquant pour capturer les frames
+      Émet signal frame_ready
+
+
+# ============================================================================
+#  FICHIERS À CRÉER — THREADS/
+# ============================================================================
+
+9. threads/__init__.py
+   └─ Importe les threads
+      Contenu :
+      ──────────────────────
+      from .scan_thread import ScanThread
+      __all__ = ['ScanThread']
+      ──────────────────────
+
+10. threads/scan_thread.py
+    └─ Classe ScanThread (hérite de QtCore.QThread)
+       Responsabilité : boucle de scan automatique (Run All)
+       Parcourt la liste ROI et scanne chacune
+       Asynchrone → ne bloque pas l'UI
+       Méthodes :
+         - run() : boucle principale
+         - skip() : passer au ROI suivant
+         - stop_all() : arrêt complet
+
+
+# ============================================================================
+#  FICHIERS À CRÉER — SOUS-DOSSIERS (VIDES)
+# ============================================================================
+
+11. rois/                   (dossier vide)
+    └─ Contient les fichiers ROI .txt importés/exportés
+
+12. logs/                   (dossier vide)
+    └─ Contient les fichiers log
+
+
+# ============================================================================
+#  RÉSUMÉ DES CONTENUS
+# ============================================================================
+
+FICHIER                     RESPONSABILITÉ              DÉPEND DE       QT REQUIS
+────────────────────────────────────────────────────────────────────────────────
+config.py                   Configuration centralisée   Rien            Non
+instrument_manager.py       Contrôle appareils          config          Non
+roi_manager.py             Calculs ROI                  config, numpy   Non
+video_manager.py           Capture vidéo               config, cv2     Oui
+ui_manager.py              Interface GUI               config, pg      Oui
+scan_thread.py             Scan auto                   instruments     Oui
+main.py                    Orchestration               Tous les dessus  Oui
+
+LÉGENDE :
+  config = dépend de config.py
+  numpy = dépend de numpy
+  cv2 = dépend de opencv-python
+  pg = dépend de pyqtgraph
+  Oui/Non = dépend du framework Qt
+
+
+# ============================================================================
+#  ÉTAPES DE CRÉATION
+# ============================================================================
+
+1️⃣  Créer les dossiers
+    mkdir roi_scan && cd roi_scan
+    mkdir managers threads rois logs
+
+2️⃣  Créer les fichiers à la RACINE
+    • main.py
+    • config.py
+    • requirements.txt
+
+3️⃣  Créer managers/__init__.py
+
+4️⃣  Créer les fichiers managers/
+    • instrument_manager.py
+    • roi_manager.py
+    • ui_manager.py
+    • video_manager.py
+
+5️⃣  Créer threads/__init__.py
+
+6️⃣  Créer threads/scan_thread.py
+
+7️⃣  Installer les dépendances
+    pip install -r requirements.txt
+
+8️⃣  Adapter config.py (ports, URLs, chemins)
+
+9️⃣  Tester l'installation
+    python main.py
+
+
+# ============================================================================
+#  CHECKLIST DE VÉRIFICATION
+# ============================================================================
+
+Avant de lancer python main.py, vérifier :
+
+[ ] Dossiers créés
+    ✓ managers/
+    ✓ threads/
+    ✓ rois/
+    ✓ logs/
+
+[ ] Fichiers à la racine
+    ✓ main.py (500+ lignes)
+    ✓ config.py (150+ lignes)
+    ✓ requirements.txt (4 lignes)
+
+[ ] Fichiers dans managers/
+    ✓ __init__.py (6 lignes)
+    ✓ instrument_manager.py (200+ lignes)
+    ✓ roi_manager.py (400+ lignes)
+    ✓ ui_manager.py (300+ lignes)
+    ✓ video_manager.py (150+ lignes)
+
+[ ] Fichiers dans threads/
+    ✓ __init__.py (2 lignes)
+    ✓ scan_thread.py (250+ lignes)
+
+[ ] Dépendances installées
+    pip list | grep -E "pyqtgraph|numpy|opencv|shapely"
+
+[ ] Configuration adaptée
+    • Vérifier CRIO_HOST
+    • Vérifier VIDEO_URL
+    • Vérifier chemins d'import
+
+
+# ============================================================================
+#  IMPORTS VÉRIFIÉS
+# ============================================================================
+
+Après création, ces imports doivent fonctionner :
+
+python
+>>> from managers import InstrumentManager, ROIManager, UIManager, VideoManager
+>>> from threads import ScanThread
+>>> from main import MainApp
+>>> import config
+>>> print("✓ Tous les imports OK")
+
+# ============================================================================
+#  LANCER L'APP
+# ============================================================================
+
+Après vérification complète :
+
+cd roi_scan
+python main.py
+
+✓ Doit afficher :
+  - "Initialisation ROI Scan..."
+  - Messages de connexion aux appareils
+  - Fenêtre Qt avec interface
+
+# ============================================================================
+#  DOCUMENTATION SUPPLÉMENTAIRE
+# ============================================================================
+
+Fichiers de documentation (optionnels mais recommandés) :
+
+• README.md
+  └─ Vue d'ensemble, installation, exemples
+
+• GUIDE_ARCHITECTURE.md
+  └─ Explication détaillée de l'architecture
+
+• CHECKLIST_INSTALLATION.txt
+  └─ Checklist étape par étape
+
+• STRUCTURE_PROJET.txt
+  └─ Vue d'ensemble de la structure
+
+
+# ============================================================================
+#  TOTAL : 12 FICHIERS À CRÉER
+# ============================================================================
+
+RACINE (3) :  main.py, config.py, requirements.txt
+MANAGERS (5) : __init__.py, instrument_manager.py, roi_manager.py, 
+              ui_manager.py, video_manager.py
+THREADS (2) : __init__.py, scan_thread.py
+DOSSIERS (2) : rois/, logs/
+
+Total :  12 fichiers + 2 dossiers
+
+
+# ============================================================================
+#  NEXT STEPS
+# ============================================================================
+
+✅ Une fois l'app lancée :
+
+1. Charger un fichier ROI test
+2. Visualiser les points
+3. Tester "Send to CRIO" (si connecté)
+4. Tester "Run All" (avec une ROI simple)
+5. Vérifier les logs dans LOGS/
+
+Puis :
+
+6. Lire GUIDE_ARCHITECTURE.md
+7. Ajouter vos propres fonctionnalités
+8. Écrire des tests unitaires
+
+
+Bon développement ! 🚀

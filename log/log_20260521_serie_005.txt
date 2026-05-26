@@ -1,0 +1,87 @@
+=== RUN START ===
+Start global: 2026-05-21T16:29:44
+
+--- ROI: ROI_011_sub01.txt ---
+Start: 2026-05-21T16:29:44
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:36:32
+Duration: 0:06:47.812837
+Status: OK
+
+--- ROI: ROI_011_sub02.txt ---
+Start: 2026-05-21T16:36:32
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:54:16
+Duration: 0:17:44.263227
+Status: OK
+
+--- ROI: ROI_011_sub03.txt ---
+Start: 2026-05-21T16:54:17
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:10:11
+Duration: 0:15:54.636478
+Status: OK
+
+--- ROI: ROI_011_sub04.txt ---
+Start: 2026-05-21T17:10:11
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:25:50
+Duration: 0:15:38.990227
+Status: OK
+
+--- ROI: ROI_011_sub05.txt ---
+Start: 2026-05-21T17:25:50
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:31:58
+Duration: 0:06:07.648706
+Status: OK
+
+--- ROI: ROI_011_sub06.txt ---
+Start: 2026-05-21T17:31:58
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:46:56
+Duration: 0:14:57.709830
+Status: OK
+
+--- ROI: ROI_011_sub07.txt ---
+Start: 2026-05-21T17:46:56
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:48:15
+Duration: 0:01:19.453063
+Status: OK
+
+--- ROI: ROI_011_sub08.txt ---
+Start: 2026-05-21T17:48:15
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:51:58
+Duration: 0:03:42.528474
+Status: OK
+
+--- ROI: ROI_011_sub09.txt ---
+Start: 2026-05-21T17:51:58
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T17:57:26
+Duration: 0:05:27.586328
+Status: OK
+
+--- ROI: ROI_011_sub10.txt ---
+Start: 2026-05-21T17:57:26
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T18:10:49
+Duration: 0:13:23.766877
+Status: OK
+
+--- ROI: ROI_011_sub11.txt ---
+Start: 2026-05-21T18:10:49
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T18:21:52
+Duration: 0:11:02.117087
+Status: OK
+
+--- ROI: ROI_011_sub12.txt ---
+Start: 2026-05-21T18:21:52
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T18:24:46
+Duration: 0:02:54.024471
+Status: OK
+

@@ -1,0 +1,27 @@
+=== RUN START ===
+Start global: 2026-04-02T14:43:20.759423
+
+--- ROI: ROI_046.txt ---
+Start: 2026-04-02T14:43:20.759921
+End: 2026-04-02T14:43:33.196707
+Duration: 0:00:12.436786
+Status: SKIPPED
+
+--- ROI: ROI_047_sub01.txt ---
+Start: 2026-04-02T14:43:43.284040
+End: 2026-04-02T14:43:57.447775
+Duration: 0:00:14.163735
+Status: OK
+
+--- ROI: ROI_047_sub02.txt ---
+Start: 2026-04-02T14:44:07.521646
+End: 2026-04-02T14:44:13.761182
+Duration: 0:00:06.239536
+Status: OK
+
+--- ROI: ROI_047_sub03.txt ---
+Start: 2026-04-02T14:44:23.830149
+End: 2026-04-02T14:44:24.947170
+Duration: 0:00:01.117021
+Status: OK
+

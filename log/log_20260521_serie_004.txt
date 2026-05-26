@@ -1,0 +1,241 @@
+=== RUN START ===
+Start global: 2026-05-21T09:05:47
+
+--- ROI: ROI_006_sub01.txt ---
+Start: 2026-05-21T09:05:47
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T09:28:04
+Duration: 0:22:16.883773
+Status: OK
+
+--- ROI: ROI_006_sub02.txt ---
+Start: 2026-05-21T09:28:04
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T09:50:26
+Duration: 0:22:22.003751
+Status: OK
+
+--- ROI: ROI_006_sub03.txt ---
+Start: 2026-05-21T09:50:26
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T10:07:52
+Duration: 0:17:26.347932
+Status: OK
+
+--- ROI: ROI_006_sub04.txt ---
+Start: 2026-05-21T10:07:52
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T10:09:50
+Duration: 0:01:58.030925
+Status: OK
+
+--- ROI: ROI_006_sub05.txt ---
+Start: 2026-05-21T10:09:51
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T10:32:06
+Duration: 0:22:15.582358
+Status: OK
+
+--- ROI: ROI_006_sub06.txt ---
+Start: 2026-05-21T10:32:06
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T10:54:28
+Duration: 0:22:22.125246
+Status: OK
+
+--- ROI: ROI_006_sub07.txt ---
+Start: 2026-05-21T10:54:28
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T11:16:51
+Duration: 0:22:22.149991
+Status: OK
+
+--- ROI: ROI_006_sub08.txt ---
+Start: 2026-05-21T11:16:51
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T11:30:35
+Duration: 0:13:44.300366
+Status: OK
+
+--- ROI: ROI_006_sub09.txt ---
+Start: 2026-05-21T11:30:35
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T11:30:37
+Duration: 0:00:02.482005
+Status: OK
+
+--- ROI: ROI_006_sub10.txt ---
+Start: 2026-05-21T11:30:37
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T11:41:28
+Duration: 0:10:50.821521
+Status: OK
+
+--- ROI: ROI_006_sub11.txt ---
+Start: 2026-05-21T11:41:28
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T11:58:08
+Duration: 0:16:40.086509
+Status: OK
+
+--- ROI: ROI_006_sub12.txt ---
+Start: 2026-05-21T11:58:09
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:19:06
+Duration: 0:20:57.191837
+Status: OK
+
+--- ROI: ROI_006_sub13.txt ---
+Start: 2026-05-21T12:19:06
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:41:20
+Duration: 0:22:14.413455
+Status: OK
+
+--- ROI: ROI_006_sub14.txt ---
+Start: 2026-05-21T12:41:20
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:53:18
+Duration: 0:11:57.475944
+Status: OK
+
+--- ROI: ROI_006_sub15.txt ---
+Start: 2026-05-21T12:53:18
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:54:01
+Duration: 0:00:43.463654
+Status: OK
+
+--- ROI: ROI_006_sub16.txt ---
+Start: 2026-05-21T12:54:01
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:56:28
+Duration: 0:02:26.995057
+Status: OK
+
+--- ROI: ROI_006_sub17.txt ---
+Start: 2026-05-21T12:56:28
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T12:57:30
+Duration: 0:01:01.998242
+Status: OK
+
+--- ROI: ROI_009_sub01.txt ---
+Start: 2026-05-21T12:57:30
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T13:11:52
+Duration: 0:14:21.330430
+Status: OK
+
+--- ROI: ROI_009_sub02.txt ---
+Start: 2026-05-21T13:11:52
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T13:31:04
+Duration: 0:19:11.980385
+Status: OK
+
+--- ROI: ROI_009_sub03.txt ---
+Start: 2026-05-21T13:31:04
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T13:52:24
+Duration: 0:21:19.891864
+Status: OK
+
+--- ROI: ROI_009_sub04.txt ---
+Start: 2026-05-21T13:52:24
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T14:01:22
+Duration: 0:08:58.540177
+Status: OK
+
+--- ROI: ROI_009_sub05.txt ---
+Start: 2026-05-21T14:01:22
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T14:11:13
+Duration: 0:09:50.188241
+Status: OK
+
+--- ROI: ROI_009_sub06.txt ---
+Start: 2026-05-21T14:11:13
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T14:32:49
+Duration: 0:21:35.967448
+Status: OK
+
+--- ROI: ROI_009_sub07.txt ---
+Start: 2026-05-21T14:32:49
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T14:55:11
+Duration: 0:22:21.987091
+Status: OK
+
+--- ROI: ROI_009_sub08.txt ---
+Start: 2026-05-21T14:55:11
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T15:16:52
+Duration: 0:21:41.076293
+Status: OK
+
+--- ROI: ROI_009_sub09.txt ---
+Start: 2026-05-21T15:16:52
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T15:22:55
+Duration: 0:06:02.979061
+Status: OK
+
+--- ROI: ROI_009_sub10.txt ---
+Start: 2026-05-21T15:22:55
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T15:29:57
+Duration: 0:07:01.641915
+Status: OK
+
+--- ROI: ROI_009_sub11.txt ---
+Start: 2026-05-21T15:29:57
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T15:49:44
+Duration: 0:19:47.215495
+Status: OK
+
+--- ROI: ROI_009_sub12.txt ---
+Start: 2026-05-21T15:49:44
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T15:58:19
+Duration: 0:08:34.771060
+Status: OK
+
+--- ROI: ROI_009_sub13.txt ---
+Start: 2026-05-21T15:58:19
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:04:28
+Duration: 0:06:09.195770
+Status: OK
+
+--- ROI: ROI_009_sub14.txt ---
+Start: 2026-05-21T16:04:28
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:04:31
+Duration: 0:00:02.297962
+Status: OK
+
+--- ROI: ROI_009_sub15.txt ---
+Start: 2026-05-21T16:04:31
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:18:23
+Duration: 0:13:52.621816
+Status: OK
+
+--- ROI: ROI_010_sub01.txt ---
+Start: 2026-05-21T16:18:23
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:25:32
+Duration: 0:07:08.959567
+Status: OK
+
+--- ROI: ROI_010_sub02.txt ---
+Start: 2026-05-21T16:25:32
+--- Real time per point (ms): 20.4 ---
+End: 2026-05-21T16:27:13
+Duration: 0:01:40.453936
+Status: OK
+

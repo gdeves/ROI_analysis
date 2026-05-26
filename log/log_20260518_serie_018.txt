@@ -1,0 +1,10 @@
+=== RUN START ===
+Start global: 2026-05-18T17:56:35
+
+--- ROI: ROI_017.txt ---
+Start: 2026-05-18T17:56:35
+--- Real time per point (ms): 100.2 ---
+End: 2026-05-18T17:56:43
+Duration: 0:00:08.156506
+Status: OK
+

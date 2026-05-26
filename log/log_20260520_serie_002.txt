@@ -1,0 +1,87 @@
+=== RUN START ===
+Start global: 2026-05-20T09:20:38
+
+--- ROI: ROI_002_sub01.txt ---
+Start: 2026-05-20T09:20:38
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T09:33:29
+Duration: 0:12:51.449678
+Status: OK
+
+--- ROI: ROI_002_sub02.txt ---
+Start: 2026-05-20T09:33:29
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T10:00:16
+Duration: 0:26:46.600080
+Status: OK
+
+--- ROI: ROI_002_sub03.txt ---
+Start: 2026-05-20T10:00:16
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T10:32:37
+Duration: 0:32:21.512676
+Status: OK
+
+--- ROI: ROI_002_sub04.txt ---
+Start: 2026-05-20T10:32:38
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T11:01:37
+Duration: 0:28:59.447257
+Status: OK
+
+--- ROI: ROI_002_sub05.txt ---
+Start: 2026-05-20T11:01:37
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T11:19:56
+Duration: 0:18:19.186760
+Status: OK
+
+--- ROI: ROI_002_sub06.txt ---
+Start: 2026-05-20T11:19:56
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T11:22:44
+Duration: 0:02:47.452658
+Status: OK
+
+--- ROI: ROI_002_sub07.txt ---
+Start: 2026-05-20T11:22:44
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T11:45:39
+Duration: 0:22:55.534869
+Status: OK
+
+--- ROI: ROI_002_sub08.txt ---
+Start: 2026-05-20T11:45:40
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T12:18:28
+Duration: 0:32:48.238118
+Status: OK
+
+--- ROI: ROI_002_sub09.txt ---
+Start: 2026-05-20T12:18:28
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T12:46:49
+Duration: 0:28:21.421887
+Status: OK
+
+--- ROI: ROI_002_sub10.txt ---
+Start: 2026-05-20T12:46:49
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T12:47:01
+Duration: 0:00:11.752782
+Status: OK
+
+--- ROI: ROI_002_sub11.txt ---
+Start: 2026-05-20T12:47:01
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T13:03:21
+Duration: 0:16:19.724857
+Status: OK
+
+--- ROI: ROI_002_sub12.txt ---
+Start: 2026-05-20T13:03:21
+--- Real time per point (ms): 30.0 ---
+End: 2026-05-20T13:31:14
+Duration: 0:27:53.471322
+Status: OK
+
